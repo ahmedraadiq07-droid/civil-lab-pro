@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر الهندسة المدنية</title>
+<style>
+:root{--bg:#0a1b20;--bg2:#0e2830;--card:#112b33;--bd:#1f4853;--tx:#e9f4f3;--mut:#9fbcbe;--pri:#4fc4b7;--pri2:#0f766e;--acc:#f0c674;--ok:#4ade9d;--bad:#fb8b8b;--warn:#f5c55b;--in:#0b2329;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f7f6;--bg2:#fff;--card:#fff;--bd:#d2e3e1;--tx:#12302f;--mut:#56716f;--pri:#0f766e;--pri2:#0f766e;--acc:#b7791f;--ok:#047857;--bad:#b91c1c;--warn:#b45309;--in:#eef6f5;color-scheme:light}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(1100px 480px at 88% -8%,rgba(45,180,170,.11),transparent 60%),var(--bg);color:var(--tx);line-height:1.75;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0d6e6e;z-index:30}
+header{flex-wrap:wrap;gap:5px 6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(135deg,#0d6e6e,#12527a);color:#fff;padding:8px 12px;display:flex;align-items:center;box-shadow:0 4px 18px rgba(8,50,60,.28)}
+header h1{font-size:.82rem;flex:1 1 100%;min-width:0;opacity:.95;font-weight:600}
+header button{background:rgba(255,255,255,.16);border:0;color:#fff;padding:6px 11px;border-radius:99px;font-size:.75rem;font-family:inherit;cursor:pointer;transition:.15s}
+header button.on{background:#fff;color:#0d6e6e;font-weight:700}
+main{max-width:900px;margin:0 auto;padding:14px}
+.hero{background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.17),transparent 46%),linear-gradient(135deg,#0f766e,#12527a);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 12px 30px rgba(14,100,110,.26)}
+.hero h2{font-size:1.25rem;margin-bottom:5px}.hero p{font-size:.86rem;opacity:.92}
+.notice{background:rgba(245,197,91,.08);border:1px solid rgba(245,197,91,.4);border-radius:14px;padding:10px 13px;font-size:.78rem;color:var(--mut);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:6px}
+.xc{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--bd);border-radius:18px;padding:16px 12px;text-align:center;cursor:pointer;font-family:inherit;color:var(--tx);transition:transform .15s,border-color .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.xc:hover{transform:translateY(-3px);border-color:var(--ga,var(--pri));box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.xc .i{display:inline-flex;width:62px;height:62px;border-radius:18px;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ga,#4fc4b7) 17%,transparent)}
+.xc .i span{font-size:32px;line-height:1}
+.xc b{display:block;margin:6px 0 2px;font-size:.93rem}
+.xc small{color:var(--mut);font-size:.66rem;direction:ltr;display:block;line-height:1.35}
+.cards.g_concrete,.gh.g_concrete{--ga:#c4bdb1}.cards.g_agg,.gh.g_agg{--ga:#e6c675}.cards.g_soil,.gh.g_soil{--ga:#e0a860}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .cards.g_concrete,:root:not([data-theme="dark"]) .gh.g_concrete{--ga:#7a736a}:root:not([data-theme="dark"]) .cards.g_agg,:root:not([data-theme="dark"]) .gh.g_agg{--ga:#b8902a}:root:not([data-theme="dark"]) .cards.g_soil,:root:not([data-theme="dark"]) .gh.g_soil{--ga:#b9792b}}
+.gh{font-size:.95rem;margin:18px 0 8px;color:var(--tx);display:flex;gap:8px;align-items:baseline;font-weight:700}
+.gh span{font-size:.72rem;color:var(--mut);font-weight:400}
+.gh::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ga,var(--pri));flex:none;margin-top:6px}
+.eh{background:radial-gradient(circle at 10% 20%,rgba(255,255,255,.14),transparent 50%),linear-gradient(135deg,#0f766e,#12527a);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px rgba(14,100,110,.22)}
+.eh h2{font-size:1.1rem}.eh .en{font-size:.78rem;opacity:.9;direction:ltr;text-align:start}
+.eh .std{display:inline-block;margin-top:7px;background:rgba(255,255,255,.2);padding:2px 11px;border-radius:99px;font-size:.72rem;direction:ltr}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.13)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .box,:root:not([data-theme="dark"]) .xc{box-shadow:0 4px 16px rgba(18,48,47,.07)}}
+.box h4{font-size:.88rem;color:var(--pri);margin-bottom:9px;border-right:3px solid var(--ok);padding-right:8px}
+.box p,.box li{font-size:.85rem;color:var(--mut)}.box ol,.box ul{padding-right:20px}
+.grp{background:var(--in);border:1px dashed var(--bd);border-radius:12px;padding:11px;margin-bottom:10px}
+.grp h5{font-size:.82rem;margin-bottom:8px;color:var(--tx)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.rc{background:var(--in);border:1px solid var(--bd);border-radius:11px;padding:9px;text-align:center}
+.rc small{display:block;font-size:.7rem;color:var(--mut)}.rc b{font-size:1.05rem;direction:ltr;display:block}
+.rc.m{border-color:var(--acc);background:rgba(240,198,116,.08)}.rc.m b{color:var(--acc);font-size:1.25rem}
+.chk{font-size:.82rem;padding:7px 10px;border-radius:9px;margin-bottom:6px;border:1px solid}
+.chk.k1{border-color:var(--ok);color:var(--ok)}.chk.k0{border-color:var(--bad);color:var(--bad)}.chk.k2{border-color:var(--warn);color:var(--warn)}
+.err{background:rgba(248,113,113,.12);border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:10px;font-size:.85rem}
+.eq{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.78rem;background:var(--in);border-radius:7px;padding:4px 9px;margin:3px 0;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:var(--mut)}
+.eh2{font-size:.78rem;color:var(--pri);margin-top:10px;font-weight:700}
+table.t{width:100%;border-collapse:collapse;font-size:.74rem;direction:ltr;text-align:center;margin:6px 0}
+.t th,.t td{border:1px solid var(--bd);padding:5px 4px}.t th{background:var(--in);color:var(--mut);font-weight:600}
+.t td input,.t td select{width:100%;min-width:62px;padding:6px 4px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font-size:.85rem;font-family:inherit;outline:none;text-align:center}
+.t td input:focus,.t td select:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,196,183,.18)}
+.t td select{text-align:start}
+.tw{overflow-x:auto}
+.plot{width:100%;display:block;background:var(--in);border-radius:10px}
+.plot .gl{stroke:var(--bd);stroke-width:.6}
+.plot .fr{fill:none;stroke:var(--mut);stroke-width:.8}
+.plot .tx{fill:var(--mut);font-size:9px}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:.72rem;color:var(--mut);margin-top:6px}
+.lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-left:4px;border-radius:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.b{padding:11px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#0f766e,#0e7490);color:#fff;font-size:.88rem;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(15,118,110,.25);transition:.15s}
+.b:hover{filter:brightness(1.1)}.b.g{background:var(--bd);box-shadow:none}
+.sub{font-size:.72rem;color:var(--mut);margin-top:4px}
+.formula{background:var(--in);border-radius:9px;padding:8px 11px;font-size:.78rem;direction:ltr;text-align:left;font-family:Consolas,monospace;color:var(--pri);margin-bottom:10px;overflow-x:auto;white-space:pre-wrap}
+@media print{body>*{display:none!important}body #printArea{display:block!important;padding:20px;color:#000;background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="appTitle">🏗️ مختبر الهندسة المدنية</h1>
+  <button id="tHome" class="on">التجارب</button>
+  <button id="tTheme" type="button" title="الوضع الليلي/النهاري">🌓</button>
+</header>
+<main id="app"></main>
+<script>
+/* ===== CORE ===== */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx = (x, d = 1) => Number(x).toFixed(d);
+const fv = x => Number.isInteger(x) ? String(x) : fx(x, 1);
+const need = (c, m) => { if(!c) throw new Error(m); };
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+const sd = a => a.length < 2 ? NaN : Math.sqrt(a.reduce((s, x) => s + (x - mean(a)) ** 2, 0) / (a.length - 1));
+const has = (r, ks) => ks.some(k => !isNaN(r[k]));
+const full = (r, ks, m) => need(ks.every(k => !isNaN(r[k])), m);
+const ex = (x, d = 3) => Number(x).toExponential(d);
+function qfit(P){
+  const xm = mean(P.map(p => p[0])), s = [0,0,0,0,0], t = [0,0,0];
+  P.forEach(([x,y]) => { const u = x - xm; for(let k = 0; k < 5; k++) s[k] += u ** k; for(let k = 0; k < 3; k++) t[k] += y * u ** k; });
+  const M = [[s[0],s[1],s[2],t[0]],[s[1],s[2],s[3],t[1]],[s[2],s[3],s[4],t[2]]];
+  for(let i = 0; i < 3; i++){ let p = i; for(let r = i+1; r < 3; r++) if(Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r; [M[i], M[p]] = [M[p], M[i]];
+    for(let r = i+1; r < 3; r++){ const k = M[r][i] / M[i][i]; for(let c = i; c < 4; c++) M[r][c] -= k * M[i][c]; } }
+  const z = [0,0,0]; for(let i = 2; i >= 0; i--){ let v = M[i][3]; for(let c = i+1; c < 3; c++) v -= M[i][c] * z[c]; z[i] = v / M[i][i]; }
+  return {c:z[0], b:z[1], a:z[2], xm};
+}
+const RHOW = [0.999102,0.998946,0.998778,0.998595,0.998402,0.998203,0.997992,0.997770,0.997538,0.997296,0.997044,0.996783,0.996512,0.996232,0.995944,0.995646];
+const ETAW = [1.1375,1.1090,1.0828,1.0559,1.0299,1.0016,0.9779,0.9548,0.9325,0.9111,0.8904,0.8705,0.8513,0.8327,0.8148,0.7975];
+const tint = (tab, T) => { const i = Math.min(14, Math.floor(T - 15)), f = T - 15 - i; return tab[i] + (tab[i+1] - tab[i]) * f; };
+const tmp = (T, lo = 15, hi = 30) => { const t = isNaN(T) ? 20 : T; need(t >= lo && t <= hi, `الحرارة خارج المدى ${lo}–${hi} °C`); return t; };
+const tk = (mx, n = 6) => { const raw = mx/n || 1, p = 10 ** Math.floor(Math.log10(raw)), m = [1,2,2.5,5,10].find(k => k*p >= raw)*p, a = []; for(let v = 0; v <= mx + m*0.999; v += m){ a.push(+v.toFixed(6)); if(v >= mx) break; } return a; };
+
+const EXPS = {};
+
+/* ===== SLUMP ===== */
+EXPS.slump = {ic:'🧱', cat:'concrete', t:'فحص هطول الخرسانة', en:'Slump Test of Fresh Concrete', std:'ASTM C143 · BS EN 12350-2',
+ obj:'قياس قوام (قابلية تشغيل) الخرسانة الطرية بقياس هبوط كتلتها بعد رفع مخروط الهطول.',
+ eq:['مخروط الهطول (قاعدة 200، قمة 100، ارتفاع 300 mm)','قضيب دمك Ø16 mm','لوح قاعدة صلب','شريط قياس','مغرفة'],
+ st:['رطّب المخروط وثبّته على اللوح.','املأ المخروط على 3 طبقات متساوية.','ادمك كل طبقة بـ 25 ضربة موزعة على المقطع.','سوِّ السطح العلوي بالقضيب.','ارفع المخروط رأسيًا 300 mm خلال 5±2 ثانية.','أنجز العملية خلال 2.5 دقيقة.','قِس الفرق بين ارتفاع المخروط وارتفاع مركز السطح العلوي.'],
+ fml:'S = H₀ − h',
+ g:[{id:'a', t:'قراءات الفحص', c:[{id:'H0',l:'ارتفاع المخروط H₀',u:'mm'},{id:'h',l:'ارتفاع العينة بعد الهبوط h',u:'mm'},{id:'sh',l:'شكل الهبوط',o:['هبوط حقيقي','قص جانبي','انهيار كامل']}], r:[[300,240,0]]}],
+ f(d){
+  const {H0,h,sh} = d.a[0]; need(H0 > 0 && h > 0, 'أدخل قيمًا موجبة للارتفاعين'); need(h <= H0, 'h لا يمكن أن يزيد عن H₀');
+  const s = H0 - h, a5 = Math.round(s/5)*5, e10 = Math.round(s/10)*10;
+  const cl = e10 < 10 ? 'أقل من S1' : e10 <= 40 ? 'S1' : e10 <= 90 ? 'S2' : e10 <= 150 ? 'S3' : e10 <= 210 ? 'S4' : 'S5';
+  return {res:[['الهطول S', fv(s), 'mm', 1], ['لأقرب 5 mm (ASTM)', a5, 'mm'], ['لأقرب 10 mm (EN)', e10, 'mm'], ['فئة القوام (EN 206)', cl, '']],
+   lines:['# المعادلة','S = H₀ − h','# التعويض والحساب',`S = ${H0} − ${h}`,`S = ${fv(s)} mm`,'# التقريب',`ASTM: ${a5} mm`,`EN: ${e10} mm`],
+   checks:[sh == 0 ? [1,'هبوط حقيقي: القياس صالح.'] : [0,'قص جانبي/انهيار: القياس غير صالح، أعد الفحص بعينة جديدة.']]};
+ }};
+
+/* ===== CUBE ===== */
+EXPS.cube = {ic:'🔨', cat:'concrete', t:'مقاومة انضغاط المكعبات', en:'Compressive Strength of Concrete Cubes', std:'BS EN 12390-3 · (ASTM C39)',
+ obj:'تعيين مقاومة الانضغاط لمكعبات الخرسانة المتصلدة من حمل الانهيار ومساحة المقطع.',
+ eq:['ماكينة اختبار انضغاط معايرة','مكعبات 150 mm','ميزان','قدمة قياس','ألواح تحميل نظيفة'],
+ st:['أخرج المكعب وامسح سطحه وقس أبعاده.','ضع المكعب بحيث يكون التحميل على وجهين مصبوبين متقابلين.','حمّل بمعدل ثابت 0.6±0.2 MPa/s حتى الانهيار.','سجّل أعلى حمل ونمط الانهيار.','كرر لكل مكعبات الدفعة (3 على الأقل).'],
+ fml:'fc = P × 1000 / a²  [MPa]',
+ g:[{id:'a', t:'بيانات المكعب', c:[{id:'a',l:'طول الضلع a',u:'mm'},{id:'age',l:'العمر',u:'يوم'},{id:'fck',l:'fck,cube المطلوبة (اختياري)',u:'MPa'}], r:[[150,28,30]]},
+  {id:'b', t:'نتائج المكعبات', rl:['مكعب 1','مكعب 2','مكعب 3'], c:[{id:'P',l:'حمل الانهيار P',u:'kN'},{id:'m',l:'الكتلة (اختياري)',u:'kg'}], r:[[785,8.10],[802,8.12],[770,8.07]]}],
+ f(d){
+  const {a,fck} = d.a[0]; need(a > 0, 'طول الضلع موجب'); const R = d.b.filter(r => !isNaN(r.P)); need(R.length >= 1, 'أدخل حمل الانهيار لمكعب واحد على الأقل'); need(R.every(r => r.P > 0), 'الأحمال موجبة');
+  const A = a*a, fc = R.map(r => r.P*1000/A), mf = mean(fc), s = sd(fc), cv = s/mf*100, mx = Math.max(...fc.map(x => Math.abs(x-mf)/mf*100));
+  const dens = R.filter(r => r.m > 0).map(r => r.m / ((a/1000) ** 3)), md = dens.length ? mean(dens) : NaN;
+  const lines = ['# المعادلة','fc = P × 1000 / a²   (N/mm² = MPa)','# التعويض والحساب'];
+  fc.forEach((x,i) => lines.push(`fc${i+1} = ${R[i].P}×1000 / (${a})² = ${fx(x,2)} MPa`));
+  lines.push('# الإحصاء',`المتوسط f̄ = ${fx(mf,2)} MPa`);
+  if(R.length > 1) lines.push(`s = ${fx(s,2)} MPa`, `COV = ${fx(cv,1)} %`);
+  if(!isNaN(md)) lines.push('# الكثافة',`ρ = ${fx(md,0)} kg/m³`);
+  const ch = [];
+  if(R.length < 3) ch.push([2,'المعيار يتطلب 3 مكعبات على الأقل.']);
+  if(R.length > 1 && mx > 15) ch.push([2,`مكعب ينحرف ${fx(mx,1)}% (>15%) عن المتوسط.`]);
+  if(fck > 0 && R.length >= 3){ const mn = Math.min(...fc);
+    ch.push(mf >= fck + 4 ? [1,`المتوسط ${fx(mf,1)} ≥ fck+4 = ${fx(fck+4,1)} MPa ✔`] : [0,`المتوسط ${fx(mf,1)} < fck+4 = ${fx(fck+4,1)} MPa ✘`]);
+    ch.push(mn >= fck - 4 ? [1,`أقل مكعب ${fx(mn,1)} ≥ fck−4 = ${fx(fck-4,1)} MPa ✔`] : [0,`أقل مكعب ${fx(mn,1)} < fck−4 = ${fx(fck-4,1)} MPa ✘`]); }
+  const rs = [['متوسط المقاومة', fx(mf,1), 'MPa', 1], ['مقرّبة لأقرب 0.5', fx(Math.round(mf*2)/2,1), 'MPa'], ['أقل / أعلى', fx(Math.min(...fc),1)+' / '+fx(Math.max(...fc),1), 'MPa']];
+  if(R.length > 1) rs.push(['الانحراف المعياري', fx(s,2), 'MPa'], ['معامل التغير', fx(cv,1), '%']);
+  if(!isNaN(md)) rs.push(['الكثافة', fx(md,0), 'kg/m³']);
+  return {res:rs, lines, checks:ch};
+ }};
+
+/* ===== MOIST ===== */
+EXPS.moist = {ic:'💧', cat:'soil', t:'المحتوى المائي للتربة', en:'Water (Moisture) Content of Soil', std:'ASTM D2216',
+ obj:'تعيين نسبة الماء إلى وزن الحبيبات الجافة بالتجفيف في الفرن.',
+ eq:['فرن 110±5 °C','ميزان 0.01 g','أوعية مرقّمة','ملقط ومجفف'],
+ st:['زن الوعي فارغًا Mc.','زن الوعاء + التربة الرطبة Mcws.','جفّف في الفرن 110±5 °C حتى ثبات الكتلة.','برّد في المجفف ثم زن Mcds.','احسب المحتوى المائي.'],
+ fml:'w = (Mcws − Mcds) / (Mcds − Mc) × 100',
+ g:[{id:'a', t:'القياسات (اترك الصف فارغًا لتجاهله)', rl:['عينة 1','عينة 2','عينة 3'], c:[{id:'Mc',l:'الوعاء Mc',u:'g'},{id:'Mw',l:'وعاء+رطبة Mcws',u:'g'},{id:'Md',l:'وعاء+جافة Mcds',u:'g'}], r:[[22.4,85.6,74.3],[21.9,92.1,79.8],[22.1,88.4,76.9]]}],
+ f(d){
+  const R = d.a.filter(r => has(r, ['Mc','Mw','Md'])); need(R.length >= 1, 'أدخل بيانات عينة واحدة على الأقل');
+  const lines = ['# المعادلة','w = (Mcws − Mcds) / (Mcds − Mc) × 100','# التعويض والحساب'], W = [];
+  R.forEach((r,i) => { full(r, ['Mc','Mw','Md'], `أكمل بيانات العينة ${i+1}`); need(r.Mc >= 0 && r.Md > r.Mc, `العينة ${i+1}: Mcds > Mc`); need(r.Mw >= r.Md, `العينة ${i+1}: Mcws ≥ Mcds`);
+    const mw = r.Mw - r.Md, ms = r.Md - r.Mc, w = mw/ms*100; W.push(w);
+    lines.push(`عينة ${i+1}: w = (${r.Mw} − ${r.Md}) / (${r.Md} − ${r.Mc}) × 100 = ${fx(w,2)} %`); });
+  const mw = mean(W); lines.push('# المتوسط', `w̄ = ${fx(mw,2)} %`);
+  const rs = [['المحتوى المائي', fx(mw,1), '%', 1]]; if(W.length > 1) rs.push(['المدى', fx(Math.max(...W) - Math.min(...W),2), '%']);
+  W.forEach((w,i) => rs.push([`عينة ${i+1}`, fx(w,1), '%']));
+  return {res:rs, lines, checks:[[W.length > 1 ? 1 : 2, W.length > 1 ? 'تم حساب المتوسط من ' + W.length + ' عينات.' : 'عينة واحدة فقط، يُفضّل التكرار.']]};
+ }};
+
+/* ===== SIEVE ===== */
+EXPS.sieve = {ic:'🧂', cat:'agg', t:'التحليل المنخلي للرمل', en:'Sieve Analysis of Fine Aggregate', std:'ASTM C136 · ASTM C33',
+ obj:'تعيين توزيع أحجام الحبيبات ومعامل النعومة (FM) للركام الناعم.',
+ eq:['طقم مناخل قياسية','هزاز مناخل','ميزان 0.1 g','فرن 110±5 °C'],
+ st:['جفّف العينة وزنها M.','رتّب المناخل من الأكبر للأصغر.','هُزّ المناخل حتى يقل المار عن 1%/دقيقة.','زن المحجوز على كل منخل وفي القاع.','تحقق أن مجموع المحجوز يختلف عن M بأقل من 0.3%.'],
+ fml:'% مار = 100 − % تراكمي ;  FM = Σ(% تراكمي عند 4.75…0.15) / 100',
+ g:[{id:'a', t:'الكتلة الجافة الكلية', c:[{id:'M',l:'الكتلة الأصلية M',u:'g'}], r:[[500]]},
+  {id:'b', t:'الكتلة المحجوزة على كل منخل', rl:['9.5 mm','4.75 mm','2.36 mm','1.18 mm','0.60 mm','0.30 mm','0.15 mm','القاع'], c:[{id:'m',l:'المحجوز',u:'g'}], r:[[0],[24.0],[61.0],[92.0],[121.5],[105.0],[75.0],[20.5]]}],
+ f(d){
+  const M = d.a[0].M; need(M > 0, 'الكتلة الأصلية موجبة'); const m = d.b.map(r => isNaN(r.m) ? 0 : r.m); need(m.every(x => x >= 0), 'الكتل موجبة');
+  const tot = m.reduce((s,x) => s + x, 0), loss = (M - tot)/M*100, sz = [9.5,4.75,2.36,1.18,0.6,0.3,0.15];
+  const hi = [100,100,100,85,60,30,10], lo = [100,95,80,50,25,5,0]; let cum = 0; const cr = [], ps = [], rows = [];
+  sz.forEach((z,i) => { cum += m[i]/M*100; cr.push(cum); ps.push(100 - cum); rows.push([z, fx(m[i],1), fx(m[i]/M*100,1), fx(cum,1), fx(100-cum,1), lo[i] + '–' + hi[i], (100-cum) >= lo[i]-1e-9 && (100-cum) <= hi[i]+1e-9 ? '✔' : '✘']); });
+  rows.push(['القاع', fx(m[7],1), fx(m[7]/M*100,1), '—', '—', '—', '']);
+  const fm = cr.slice(1).reduce((s,x) => s + x, 0)/100, bad = rows.slice(0,7).filter(r => r[6] === '✘').map(r => r[0]);
+  const ch = [Math.abs(loss) <= 0.3 ? [1,`الفرق بين M ومجموع المحجوز ${fx(loss,2)}% (≤0.3% ✔)`] : [0,`الفرق ${fx(loss,2)}% يتجاوز 0.3%: أعد الفحص`],
+   fm >= 2.3 && fm <= 3.1 ? [1,`FM = ${fx(fm,2)} ضمن 2.3–3.1 ✔`] : [0,`FM = ${fx(fm,2)} خارج 2.3–3.1`],
+   bad.length ? [0,`خارج حدود C33 عند: ${bad.join('، ')} mm`] : [1,'التدرج ضمن حدود ASTM C33 ✔']];
+  const pts = (arr) => sz.map((z,i) => [z, arr[i]]);
+  return {res:[['معامل النعومة FM', fx(fm,2), '', 1], ['مجموع المحجوز', fx(tot,1), 'g'], ['الفرق عن M', fx(loss,2), '%']],
+   tbl:{h:['المنخل mm','محجوز g','% محجوز','تراكمي %','% مار','حدود C33','✔'], r:rows},
+   lines:['# المعادلات','% محجوز = المحجوز / M × 100','% تراكمي = مجموع % المحجوز','% مار = 100 − % التراكمي','FM = Σ(% تراكمي) / 100','# FM', `FM = (${cr.slice(1).map(x => fx(x,1)).join(' + ')}) / 100 = ${fx(fm,2)}`,'# فقد العينة',`${fx(loss,2)} %`],
+   checks:ch,
+   plot:{log:1,x0:0.1,x1:10,y0:0,y1:100,xt:[0.15,0.3,0.6,1.18,2.36,4.75,9.5],yt:[0,20,40,60,80,100],xl:'مقاس المنخل (mm)',yl:'% المار',s:[{p:pts(hi),c:'#f87171',d:1,l:1},{p:pts(lo),c:'#fbbf24',d:1,l:1},{p:pts(ps),c:'#14b8a6',l:1,m:1}],lg:[['#14b8a6','منحنى العينة'],['#f87171','الحد الأعلى C33'],['#fbbf24','الحد الأدنى C33']]}};
+ }};
+
+/* ===== ATTERBERG ===== */
+EXPS.atter = {ic:'🧪', cat:'soil', t:'حدود أتربرغ', en:'Atterberg Limits (LL, PL, PI)', std:'ASTM D4318',
+ obj:'تعيين حد السيولة (LL) وحد اللدونة (PL) ودليل اللدونة (PI) لتصنيف التربة الناعمة.',
+ eq:['جهاز كازاغراندي','أوعية رطوبة','ميزان 0.01 g','فرن 110±5 °C','لوح زجاجي','مجرفة'],
+ st:['حضّر عجينة التربة (المارة من 0.425 mm).','ضعها في كأس الجهاز وسوِّها ثم اعمل الحز.','دُر المقبض بمعدل 2 ضربة/ثانية حتى يلتقي الطرفان 13 mm.','خذ عينة للرطوبة. كرر بـ 3 محتويات مائية (25–35، 20–30، 15–25 ضربة).','لحد اللدونة: افتل خيطًا Ø3.2 mm حتى يتفتت.','احسب LL من خط الانحدار عند 25 ضربة، و PI = LL − PL.'],
+ fml:'w = log-linear ;  LL = w عند N=25 ;  PI = LL − PL',
+ g:[{id:'a', t:'حد السيولة (LL)', rl:['محاولة 1','محاولة 2','محاولة 3','محاولة 4'], c:[{id:'N',l:'الضربات N',u:''},{id:'Mw',l:'وعاء+رطبة',u:'g'},{id:'Md',l:'وعاء+جافة',u:'g'},{id:'Mc',l:'الوعاء',u:'g'}], r:[[33,40.1,32.9,15.2],[27,41.3,33.4,15.0],[22,42.0,33.8,15.1],[16,41.5,33.1,14.9]]},
+  {id:'b', t:'حد اللدونة (PL)', rl:['خيط 1','خيط 2'], c:[{id:'Mw',l:'وعاء+رطبة',u:'g'},{id:'Md',l:'وعاء+جافة',u:'g'},{id:'Mc',l:'الوعاء',u:'g'}], r:[[23.7,22.1,15.0],[23.9,22.3,15.1]]}],
+ f(d){
+  const w = (r, n) => { full(r, ['Mw','Md','Mc'], `أكمل بيانات ${n}`); need(r.Md > r.Mc && r.Mw >= r.Md, `${n}: تحقق من الكتل`); return (r.Mw - r.Md)/(r.Md - r.Mc)*100; };
+  const L = d.a.filter(r => has(r, ['N','Mw','Md','Mc'])); need(L.length >= 2, 'أدخل محاولتين على الأقل (المعيار: 3)');
+  const pts = L.map((r,i) => { full(r, ['N'], `أدخل عدد الضربات للمحاولة ${i+1}`); need(r.N >= 10 && r.N <= 60, `المحاولة ${i+1}: عدد الضربات خارج 10–60`); return [r.N, w(r, 'المحاولة ' + (i+1))]; });
+  const xs = pts.map(p => Math.log10(p[0])), ys = pts.map(p => p[1]), xm = mean(xs), ym = mean(ys);
+  const sxx = xs.reduce((s,x) => s + (x-xm)**2, 0); need(sxx > 0, 'يلزم اختلاف عدد الضربات');
+  const b = xs.reduce((s,x,i) => s + (x-xm)*(ys[i]-ym), 0)/sxx, a0 = ym - b*xm, LL = a0 + b*Math.log10(25), LLr = Math.round(LL);
+  const P = d.b.filter(r => has(r, ['Mw','Md','Mc'])); need(P.length >= 1, 'أدخل بيانات حد اللدونة'); const pw = P.map((r,i) => w(r, 'خيط ' + (i+1))), PL = mean(pw), PLr = Math.round(PL), PI = LLr - PLr;
+  const aline = 0.73*(LLr - 20), above = PI >= aline; let cl, nm;
+  if(PI <= 0){ cl = 'NP'; nm = 'غير لدن'; } else if(LLr < 50){ if(PI < 4 || !above){ cl = 'ML'; nm = 'غرين قليل اللدونة'; } else if(PI <= 7){ cl = 'CL-ML'; nm = 'غرين طيني'; } else { cl = 'CL'; nm = 'طين قليل اللدونة'; } } else { cl = above ? 'CH' : 'MH'; nm = above ? 'طين عالي اللدونة' : 'غرين عالي اللدونة'; }
+  const lines = ['# الرطوبة لكل محاولة','w = (Mcws − Mcds) / (Mcds − Mc) × 100'];
+  L.forEach((r,i) => lines.push(`LL${i+1}: N=${r.N}, w = ${fx(pts[i][1],2)} %`));
+  lines.push('# خط التدفق', `w = ${fx(a0,3)} ${b < 0 ? '−' : '+'} ${fx(Math.abs(b),3)} × log10(N)`, `LL = w(N=25) = ${fx(LL,2)} % ≈ ${LLr} %`, '# حد اللدونة');
+  P.forEach((r,i) => lines.push(`PL${i+1} = ${fx(pw[i],2)} %`)); lines.push(`PL = ${fx(PL,2)} % ≈ ${PLr} %`, '# دليل اللدونة', `PI = ${LLr} − ${PLr} = ${PI}`, `خط A: ${fx(aline,1)}  →  PI ${above ? '≥' : '<'} خط A`);
+  const ch = [];
+  if(L.length < 3) ch.push([2,'المعيار يوصي بـ 3 محاولات على الأقل.']);
+  const rg = (lo, hi) => L.some(r => r.N >= lo && r.N <= hi);
+  ch.push(rg(25,35) && rg(20,30) && rg(15,25) ? [1,'توزيع الضربات يغطي المديات 25–35، 20–30، 15–25 ✔'] : [2,'يُفضّل أن تقع محاولات في 25–35، 20–30، 15–25 ضربة.']);
+  ch.push(b < 0 ? [1,`ميل خط التدفق سالب (FI = ${fx(-b,2)}) ✔`] : [0,'ميل خط التدفق موجب: بيانات غير منطقية.']);
+  if(PI <= 0) ch.push([2,'PI ≤ 0: التربة غير لدنة (NP).']);
+  ch.push([2,'التصنيف USCS ينطبق على التربة التي يزيد الناعم فيها عن 50%.']);
+  const py0 = Math.floor(Math.min(...ys, LL) - 3), py1 = Math.ceil(Math.max(...ys, LL) + 3), nA = b < 0 ? Math.max(10, Math.pow(10, (py1 - a0)/b)) : 10, nB = b < 0 ? Math.min(100, Math.pow(10, (py0 - a0)/b)) : 100, lx = [nA, nB];
+  return {res:[['حد السيولة LL', LLr, '%', 1], ['حد اللدونة PL', PLr, '%', 1], ['دليل اللدونة PI', PI, '%', 1], ['التصنيف (USCS)', cl, nm]],
+   lines, checks:ch,
+   plot:{log:1,x0:10,x1:100,y0:py0,y1:py1,xt:[10,15,20,25,30,40,50,70,100],yt:null,xl:'عدد الضربات N',yl:'الرطوبة w %',s:[{p:lx.map(n => [n, a0 + b*Math.log10(n)]),c:'#14b8a6',l:1},{p:pts,c:'#fbbf24',m:1},{p:[[25,LL]],c:'#f87171',m:1}],lg:[['#fbbf24','المحاولات'],['#14b8a6','خط التدفق'],['#f87171','LL']]}};
+ }};
+
+/* ===== PROCTOR ===== */
+EXPS.proc = {ic:'🚜', cat:'soil', t:'الدمك القياسي (بروكتور)', en:'Standard Proctor Compaction', std:'ASTM D698',
+ obj:'إيجاد الرطوبة المثلى (OMC) وأقصى كثافة جافة (MDD).',
+ eq:['قالب 944 cm³','مطرقة 2.5 kg سقوط 305 mm','ميزان','مسطرة تسوية','فرن ومناخل'],
+ st:['حضّر 4–5 عينات برطوبات مختلفة.','املأ القالب على 3 طبقات وادمك كل طبقة بـ 25 ضربة.','أزل الطوق وسوِّ السطح.','زن القالب + التربة الرطبة.','خذ عينة لتعيين w.','كرر ثم ارسم المنحنى.'],
+ fml:'ρd = ρ / (1 + w/100) ;  γd = ρd × 9.81',
+ g:[{id:'a', t:'ثوابت القالب', c:[{id:'V',l:'حجم القالب V',u:'cm³'},{id:'Mm',l:'كتلة القالب',u:'g'},{id:'Gs',l:'الوزن النوعي Gs',u:''}], r:[[944,4200,2.65]]},
+  {id:'b', t:'نقاط الدمك', rl:['نقطة 1','نقطة 2','نقطة 3','نقطة 4','نقطة 5'], c:[{id:'Mt',l:'قالب+رطبة',u:'g'},{id:'w',l:'الرطوبة w',u:'%'}], r:[[6015,8],[6121,10],[6209,12],[6202,14],[6160,16]]}],
+ f(d){
+  const {V,Mm,Gs} = d.a[0]; need(V > 0 && Mm > 0, 'أدخل حجم القالب وكتلته'); need(Gs > 1, 'Gs > 1');
+  const R = d.b.filter(r => has(r, ['Mt','w'])); need(R.length >= 4, 'أدخل 4 نقاط على الأقل (يُوصى بـ 5)');
+  const lines = ['# المعادلات','ρ = (Mt − Mm) / V   ،   ρd = ρ / (1 + w/100)   ،   γd = ρd × 9.81'], P = [], ch = [];
+  R.forEach((r,i) => { full(r, ['Mt','w'], `أكمل النقطة ${i+1}`); need(r.Mt > Mm && r.w >= 0 && r.w < 60, `النقطة ${i+1}: تحقق من الكتلة والرطوبة`);
+    const rho = (r.Mt - Mm)/V, rd = rho/(1 + r.w/100); P.push([r.w, rd]);
+    lines.push(`نقطة ${i+1}: ρ = ${fx(rho,3)} g/cm³ ;  ρd = ${fx(rd,3)} g/cm³`);
+    const z = Gs/(1 + r.w/100*Gs); if(rd >= z) ch.push([0,`نقطة ${i+1}: ρd فوق منحنى الفراغات الصفرية ${fx(z,3)}: خطأ في البيانات`]); });
+  const q = qfit(P), wmin = Math.min(...P.map(p => p[0])), wmax = Math.max(...P.map(p => p[0])), mi = P.reduce((k,p,i) => p[1] > P[k][1] ? i : k, 0);
+  let omc, mdd, how = 'انحدار تربيعي';
+  const vx = -q.b/(2*q.a) + q.xm;
+  if(q.a < 0 && vx >= wmin && vx <= wmax){ omc = vx; const u = vx - q.xm; mdd = q.c + q.b*u + q.a*u*u; }
+  else { omc = P[mi][0]; mdd = P[mi][1]; how = 'أعلى نقطة مقاسة'; ch.push([2,'تعذر إيجاد قمة منحنى تربيعية داخل المدى، اعتُمدت أعلى نقطة مقاسة.']); }
+  lines.push('# القمة (' + how + ')', `OMC = ${fx(omc,2)} %`, `MDD = ${fx(mdd,3)} g/cm³ = ${fx(mdd*9.81,2)} kN/m³`);
+  if(mi === 0 || mi === P.length - 1) ch.push([2,'أعلى كثافة عند طرف المدى: النقاط لا تحيط بالرطوبة المثلى.']);
+  if(R.length < 5) ch.push([2,'يُوصى بـ 5 نقاط لتحديد أدق للمنحنى.']);
+  if(!ch.some(c => c[0] === 0)) ch.push([1,'كل النقاط تحت منحنى الفراغات الهوائية الصفرية ✔']);
+  const lo = Math.floor(wmin - 1), hi = Math.ceil(wmax + 1), yv = P.map(p => p[1]), y0 = Math.floor((Math.min(...yv) - 0.08)*20)/20, y1 = Math.ceil((Math.max(...yv, mdd) + 0.1)*20)/20, cv = [], zv = [];
+  for(let w = lo; w <= hi + 1e-9; w += (hi - lo)/40){ const u = w - q.xm; cv.push([w, q.c + q.b*u + q.a*u*u]); const z = Gs/(1 + w/100*Gs); if(z <= y1) zv.push([w, z]); }
+  const xt = [], yt = []; for(let w = lo; w <= hi; w += 2) xt.push(w); for(let y = y0; y <= y1 + 1e-9; y += 0.05) yt.push(+y.toFixed(2));
+  return {res:[['الرطوبة المثلى OMC', fx(omc,1), '%', 1], ['أقصى كثافة جافة MDD', fx(mdd,3), 'g/cm³', 1], ['γd,max', fx(mdd*9.81,2), 'kN/m³'], ['أعلى نقطة مقاسة', fx(P[mi][1],3), 'g/cm³']],
+   lines, checks:ch,
+   plot:{log:0,x0:lo,x1:hi,y0,y1,xt,yt,xl:'المحتوى المائي w %',yl:'الكثافة الجافة g/cm³',s:[{p:zv,c:'#a78bfa',d:1,l:1},{p:cv,c:'#14b8a6',l:1},{p:P,c:'#fbbf24',m:1},{p:[[omc,mdd]],c:'#f87171',m:1}],lg:[['#fbbf24','النقاط'],['#14b8a6','المنحنى'],['#a78bfa','فراغات صفرية'],['#f87171','OMC / MDD']]}};
+ }};
+
+/* ===== GS ===== */
+EXPS.gs = {ic:'⚗️', cat:'soil', t:'الوزن النوعي للتربة', en:'Specific Gravity of Soil Solids', std:'ASTM D854',
+ obj:'إيجاد الوزن النوعي لحبيبات التربة Gs.',
+ eq:['بكنوميتر 500 mL','ميزان 0.01 g','ماء مقطر','حمام مائي أو تفريغ','محرار'],
+ st:['جفّف العينة وزنها Ws.','زن البكنوميتر فارغًا.','ضع العينة وأضف ماءً حتى تغمرها.','أزل الهواء بالتسخين أو التفريغ.','املأ حتى العلامة وسجّل T و Wpws.','أفرغ وأعد الملء بماء عند نفس T وزنه Wpw.','احسب Gs وصحّح إلى 20 °C.'],
+ fml:'Gs(T) = Ws / (Ws + Wpw − Wpws) ;  Gs(20) = K × Gs(T)',
+ g:[{id:'a', t:'قراءات المحاولات (اترك الصف الفارغ لتجاهله)', rl:['محاولة 1','محاولة 2'], c:[{id:'Ws',l:'وزن التربة الجافة Ws',u:'g'},{id:'Wpw',l:'بكنوميتر+ماء Wpw',u:'g'},{id:'Wpws',l:'بكنوميتر+ماء+تربة Wpws',u:'g'},{id:'T',l:'الحرارة T',u:'°C'}], r:[[50,650,681,20],['','','','']]}],
+ f(d){
+  const R = d.a.filter(r => has(r, ['Ws','Wpw','Wpws'])); need(R.length >= 1, 'أدخل بيانات محاولة واحدة على الأقل');
+  const lines = ['# المعادلة','Gs(T) = Ws / (Ws + Wpw − Wpws)   ،   Gs(20) = K × Gs(T)'], G = [], ch = [];
+  R.forEach((r,i) => { full(r, ['Ws','Wpw','Wpws'], `أكمل بيانات المحاولة ${i+1}`); need(r.Ws > 0 && r.Wpw > 0 && r.Wpws > 0, `المحاولة ${i+1}: القيم موجبة`);
+    const den = r.Ws + r.Wpw - r.Wpws; need(den > 0, `المحاولة ${i+1}: Wpws أكبر من Ws + Wpw`);
+    const T = tmp(r.T), K = tint(RHOW, T)/tint(RHOW, 20), gt = r.Ws/den, g20 = K*gt; G.push(g20);
+    lines.push(`# محاولة ${i+1}`, `Gs(${T}°C) = ${r.Ws} / ${fx(den,2)} = ${fx(gt,4)}`, `K = ${fx(K,4)}`, `Gs(20) = ${fx(g20,4)}`);
+    if(r.Wpws < r.Wpw) ch.push([0, `المحاولة ${i+1}: Wpws < Wpw (مستحيل فيزيائيًا).`]); });
+  const m = mean(G), df = G.length > 1 ? Math.max(...G) - Math.min(...G) : NaN;
+  ch.push(m >= 2.60 && m <= 2.75 ? [1, `Gs = ${fx(m,3)} ضمن 2.60–2.75 ✔`] : m < 2.60 ? [2, `Gs = ${fx(m,3)} < 2.60`] : [2, `Gs = ${fx(m,3)} > 2.75`]);
+  ch.push([2, 'تأكد من إزالة الهواء المحبوس تمامًا.']);
+  if(G.length === 1) ch.push([2, 'يُنصح بمحاولتين على الأقل.']);
+  const rs = [['Gs عند 20°C', fx(m,3), '', 1], ['مقرّبة (0.01)', fx(m,2), '']]; if(G.length > 1) rs.push(['الفرق بين المحاولتين', fx(df,3), '']);
+  return {res:rs, lines, checks:ch};
+ }};
+
+/* ===== PERM ===== */
+EXPS.perm = {ic:'🚰', cat:'soil', t:'النفاذية بالرأس الثابت', en:'Constant Head Permeability Test', std:'ASTM D2434',
+ obj:'قياس معامل النفاذية k للتربة الخشنة.',
+ eq:['برميل نفاذية','أنابيب قياس','خزان ماء','مخبار مدرّج وساعة','محرار'],
+ st:['جهّز العينة بكثافة معلومة وقس L و A.','أشبع العينة من الأسفل.','ثبّت h وانتظر الاستقرار.','اجمع Q خلال t.','كرر 3 مرات.','احسب k وصحّح إلى 20 °C.'],
+ fml:'k(T) = Q·L / (A·h·t) ;  k(20) = k(T) × η(T)/η(20)',
+ g:[{id:'a', t:'أبعاد العينة وظروف الفحص', c:[{id:'L',l:'طول العينة L',u:'cm'},{id:'A',l:'مساحة المقطع A',u:'cm²'},{id:'T',l:'حرارة الماء T',u:'°C'}], r:[[15,100,20]]},
+  {id:'b', t:'القياسات (اترك الصف الفارغ لتجاهله)', rl:['قياس 1','قياس 2','قياس 3'], c:[{id:'Q',l:'الحجم Q',u:'cm³'},{id:'h',l:'فرق الرأس h',u:'cm'},{id:'t',l:'الزمن t',u:'s'}], r:[[500,30,60],['','',''],['','','']]}],
+ f(d){
+  const {L,A,T:T0} = d.a[0]; need(L > 0 && A > 0, 'L و A موجبتان'); const T = tmp(T0), R = d.b.filter(r => has(r, ['Q','h','t'])); need(R.length >= 1, 'أدخل قياسًا واحدًا على الأقل');
+  const RT = tint(ETAW, T)/tint(ETAW, 20), lines = ['# المعادلات','k(T) = (Q × L) / (A × h × t)   [cm/s]','k(20°C) = k(T) × η(T)/η(20°C)',`η(${T})/η(20) = ${fx(RT,4)}`], K = [];
+  R.forEach((r,i) => { full(r, ['Q','h','t'], `أكمل القياس ${i+1}`); need(r.Q > 0 && r.h > 0 && r.t > 0, `القياس ${i+1}: القيم موجبة`);
+    const kt = r.Q*L/(A*r.h*r.t), k20 = kt*RT; K.push(k20); lines.push(`# قياس ${i+1}`, `k(T) = ${ex(kt)} cm/s`, `k(20) = ${ex(k20)} cm/s`); });
+  const k = mean(K), i = R.reduce((s,r) => s + r.h, 0)/R.length/L, cv = K.length > 1 ? sd(K)/k*100 : NaN; lines.push('# المتوسط', `k20 = ${ex(k)} cm/s = ${ex(k*0.01)} m/s`);
+  const ch = [k > 1e-1 ? [2, 'نفاذية عالية جدًا.'] : k >= 1e-3 ? [1, 'رمل ✔'] : k >= 1e-5 ? [1, 'رمل غريني ✔'] : k >= 1e-7 ? [1, 'غرين ✔'] : [2, 'طين.']];
+  if(k < 1e-3) ch.push([2, 'k < 10⁻³ cm/s خارج مدى D2434.']);
+  if(K.length > 1) ch.push([cv <= 10 ? 1 : 2, `COV = ${fx(cv,1)}%` + (cv <= 10 ? '' : ' مرتفع.')]); else ch.push([2, 'يُنصح بـ 3 قياسات.']);
+  return {res:[['k عند 20°C', ex(k), 'cm/s', 1], ['k (م/ث)', ex(k*0.01), 'm/s'], ['i = h/L', fx(i,2), ''], ['RT', fx(RT,4), '']], lines, checks:ch};
+ }};
+
+/* ===== UCS ===== */
+EXPS.ucs = {ic:'🏺', cat:'soil', t:'الانضغاط غير المحصور', en:'Unconfined Compression Test', std:'ASTM D2166',
+ obj:'قياس qu لتربة طينية متماسكة و cu = qu/2.',
+ eq:['جهاز ضغط','عينة Ø38 × 76 mm','قدمة','ميزان','حلقة حمل وميقاس إزاحة'],
+ st:['جهّز العينة وقس D و H₀.','ضعها بين لوحي الجهاز.','حمّل بمعدل 0.5–2%/دقيقة.','سجّل P عند كل ΔL.','أوقف عند الانهيار أو 15%.','احسب σ بالمساحة المصححة Ac = A₀/(1−ε).'],
+ fml:'Ac = A₀ / (1 − ε) ;  σ = P / Ac ;  qu = σ(max) ;  cu = qu/2',
+ g:[{id:'a', t:'أبعاد العينة', c:[{id:'D',l:'القطر D',u:'mm'},{id:'H0',l:'الارتفاع H₀',u:'mm'}], r:[[38,76]]},
+  {id:'b', t:'قراءات الحمل مقابل الإزاحة', rl:['1','2','3','4','5','6','7','8'], c:[{id:'dl',l:'الإزاحة ΔL',u:'mm'},{id:'P',l:'الحمل P',u:'N'}], r:[[0.76,56.6],[1.52,100.0],[2.28,129.9],[3.04,145.9],[3.80,147.4],[4.56,134.0],[6.08,60.9],['','']]}],
+ f(d){
+  const {D,H0} = d.a[0]; need(D > 0 && H0 > 0, 'D و H₀ موجبتان'); const A0 = Math.PI*D*D/4, R = d.b.filter(r => has(r, ['dl','P'])); need(R.length >= 2, 'أدخل قراءتين على الأقل');
+  const S = R.map((r,i) => { full(r, ['dl','P'], `أكمل القراءة ${i+1}`); need(r.dl >= 0 && r.P >= 0, `القراءة ${i+1}: القيم موجبة`); const e = r.dl/H0; need(e < 1, `القراءة ${i+1}: الإزاحة كبيرة`); const Ac = A0/(1-e); return {e: e*100, Ac, s: r.P/Ac*1000, dl: r.dl, P: r.P}; });
+  const ok15 = S.filter(x => x.e <= 15); need(ok15.length >= 1, 'لا توجد قراءة عند تشوه ≤ 15%'); const pk = ok15.reduce((b,x) => x.s > b.s ? x : b, ok15[0]), qu = pk.s, cu = qu/2, last = ok15[ok15.length-1] === pk;
+  const lines = ['# المعادلات','A₀ = πD²/4 , ε = ΔL/H₀ , Ac = A₀/(1−ε) , σ = P/Ac','qu = σ(max) , cu = qu/2', `A₀ = ${fx(A0,1)} mm²`];
+  S.forEach((x,i) => lines.push(`${i+1}) ε = ${fx(x.e,2)}% , Ac = ${fx(x.Ac,1)} mm² , σ = ${fx(x.s,1)} kPa`));
+  lines.push('# النتيجة', `qu = ${fx(qu,1)} kPa (عند ε = ${fx(pk.e,2)}%)`, `cu = ${fx(cu,1)} kPa`);
+  const ch = [qu < 25 ? [2, `qu = ${fx(qu,1)} kPa: رخوة جدًا.`] : qu < 50 ? [1, 'لينة ✔'] : qu < 100 ? [1, 'متوسطة ✔'] : qu < 200 ? [1, 'صلبة ✔'] : qu <= 400 ? [2, 'صلبة جدًا.'] : [2, 'قاسية جدًا.']];
+  if(last && pk.e < 15) ch.push([2, 'لم تظهر ذروة: استمر حتى الانهيار أو 15%.']);
+  if(S.some(x => x.e > 15)) ch.push([2, 'قراءات بعد 15% استُبعدت من qu.']);
+  const hd = H0/D; ch.push(hd >= 2 && hd <= 3 ? [1, `H/D = ${fx(hd,2)} ضمن 2–3 ✔`] : [2, `H/D = ${fx(hd,2)} خارج 2–3.`]);
+  ch.push([2, 'العينة يجب أن تكون مشبعة ومتماسكة.']);
+  const mxs = Math.max(...S.map(x => x.s)), yt = tk(mxs*1.1, 6), xm = Math.max(16, Math.ceil(Math.max(...S.map(x => x.e)) + 1)), xt = tk(xm, 8);
+  return {res:[['qu', fx(qu,1), 'kPa', 1], ['cu = qu/2', fx(cu,1), 'kPa', 1], ['التشوه عند الانهيار', fx(pk.e,2), '%'], ['A₀', fx(A0,1), 'mm²']], lines, checks:ch,
+   plot:{log:0,x0:0,x1:xt[xt.length-1],y0:0,y1:yt[yt.length-1],xt,yt,xl:'التشوه ε %',yl:'الإجهاد σ kPa',s:[{p:S.map(x => [x.e, x.s]),c:'#14b8a6',l:1,m:1},{p:[[pk.e, qu]],c:'#f87171',m:1}],lg:[['#14b8a6','الإجهاد-التشوه'],['#f87171','qu']]}};
+ }};
+
+/* ===== SHEAR ===== */
+EXPS.shear = {ic:'✂️', cat:'soil', t:'القص المباشر', en:'Direct Shear Test', std:'ASTM D3080',
+ obj:'إيجاد c و φ من τ = c + σ·tanφ.',
+ eq:['صندوق قص مباشر','تحميل رأسي','تحميل أفقي','ميقاس إزاحة وحلقة حمل'],
+ st:['جهّز العينة في الصندوق.','طبّق الحمل الرأسي واترك تماسك العينة.','اقصّ ببطء حتى الانهيار وسجّل τ.','كرر عند حملين (المعيار 3).','ارسم τ مقابل σ.','استخرج c و φ.'],
+ fml:'τ = c + σ·tanφ ;  tanφ = Σ(σ−σ̄)(τ−τ̄) / Σ(σ−σ̄)²',
+ g:[{id:'a', t:'الإجهاد الرأسي σ وإجهاد القص الأقصى τ', rl:['اختبار 1','اختبار 2','اختبار 3','اختبار 4'], c:[{id:'s',l:'σ',u:'kPa'},{id:'t',l:'τ',u:'kPa'}], r:[[50,40],[100,70],[150,100],['','']]}],
+ f(d){
+  const R = d.a.filter(r => has(r, ['s','t'])); need(R.length >= 2, 'أدخل نقطتين على الأقل (المعيار 3)'); R.forEach((r,i) => { full(r, ['s','t'], `أكمل الاختبار ${i+1}`); need(r.s > 0 && r.t > 0, `الاختبار ${i+1}: القيم موجبة`); });
+  const xs = R.map(r => r.s), ys = R.map(r => r.t), xm = mean(xs), ym = mean(ys), sxx = xs.reduce((s,x) => s + (x-xm)**2, 0); need(sxx > 0, 'يلزم اختلاف σ');
+  const sxy = xs.reduce((s,x,i) => s + (x-xm)*(ys[i]-ym), 0), m = sxy/sxx, c = ym - m*xm, phi = Math.atan(m)*180/Math.PI, syy = ys.reduce((s,y) => s + (y-ym)**2, 0), r2 = syy > 0 ? sxy*sxy/(sxx*syy) : 1;
+  const lines = ['# المعادلات','tanφ = Σ(σ−σ̄)(τ−τ̄) / Σ(σ−σ̄)² , φ = arctan(tanφ) , c = τ̄ − σ̄·tanφ', `σ̄ = ${fx(xm,2)} , τ̄ = ${fx(ym,2)}`, `tanφ = ${fx(m,4)}`, `φ = ${fx(phi,2)}°`, `c = ${fx(c,2)} kPa`, `R² = ${fx(r2,4)}`];
+  const ch = [];
+  if(m <= 0) ch.push([0, 'ميل الخط ≤ 0: خطأ في القراءات.']);
+  else { ch.push(phi >= 20 && phi <= 40 ? [1, `φ = ${fx(phi,1)}° ضمن 20°–40° ✔`] : phi < 15 ? [2, `φ = ${fx(phi,1)}° منخفضة.`] : phi < 20 ? [2, `φ = ${fx(phi,1)}° منخفضة نسبيًا.`] : [2, `φ = ${fx(phi,1)}° غير معتادة.`]); }
+  if(c > 100) ch.push([2, `c = ${fx(c,1)} kPa عالٍ.`]); if(c < 0) ch.push([2, 'c سالب: يُؤخذ صفرًا.']);
+  const sorted = R.slice().sort((a,b) => a.s - b.s); for(let i = 1; i < sorted.length; i++) if(sorted[i].t < sorted[i-1].t){ ch.push([0, `τ غير متزايد مع σ.`]); break; }
+  if(R.length < 3) ch.push([2, 'D3080 تتطلب 3 أحمال رأسية.']); if(R.length >= 3 && r2 < 0.95) ch.push([2, `R² = ${fx(r2,3)} (<0.95).`]);
+  const sm = Math.max(...xs), x1 = tk(sm*1.15, 6), y0 = c < 0 ? Math.floor(c/10)*10 : 0, yy = Math.max(...ys, c + m*sm*1.15)*1.1, yt = tk(yy, 6), xl = x1[x1.length-1];
+  return {res:[['زاوية الاحتكاك φ', fx(phi,1), '°', 1], ['التماسك c', fx(c,1), 'kPa', 1], ['tanφ', fx(m,4), ''], ['R²', fx(r2,4), '']], lines, checks:ch,
+   plot:{log:0,x0:0,x1:xl,y0,y1:yt[yt.length-1],xt:x1,yt,xl:'σ kPa',yl:'τ kPa',s:[{p:[[0,c],[xl,c + m*xl]],c:'#14b8a6',l:1},{p:R.map(r => [r.s, r.t]),c:'#fbbf24',m:1},{p:[[0,c]],c:'#f87171',m:1}],lg:[['#fbbf24','القراءات'],['#14b8a6','خط مور-كولومب'],['#f87171','c']]}};
+ }};
+
+/* ===== CBR ===== */
+EXPS.cbr = {ic:'🛣️', cat:'soil', t:'نسبة تحمل كاليفورنيا (CBR)', en:'California Bearing Ratio', std:'ASTM D1883',
+ obj:'تحديد CBR كأساس لتصميم الرصف.',
+ eq:['قالب CBR','مكبس اختراق Ø49.6 mm','ميقاس اختراق','أوزان تحميل','حوض نقع'],
+ st:['جهّز العينة عند OMC.','ركّب الأوزان.','أدخل المكبس بمعدل 1.27 mm/min.','سجّل الحمل عند 2.54 و5.08 mm.','احسب CBR.','اعتمد 2.54 إلا إذا كانت 5.08 أعلى بعد إعادة الفحص.'],
+ fml:'CBR % = (الحمل المقاس / الحمل القياسي) × 100',
+ g:[{id:'a', t:'قراءات الاختراق', c:[{id:'P25',l:'الحمل عند 2.54 mm',u:'kN'},{id:'P50',l:'الحمل عند 5.08 mm',u:'kN'},{id:'ref',l:'الأحمال القياسية',o:['ASTM D1883 (13.35 / 19.93 kN)','من نص المواصفة (13.44 / 20.27 kN)']},{id:'re',l:'هل أعدت الفحص وتأكدت أن 5.08 أعلى؟',o:['لا','نعم']}], r:[[8,12,0,0]]}],
+ f(d){
+  const {P25,P50,ref,re} = d.a[0]; need(P25 >= 0 && P50 >= 0 && !isNaN(P25) && !isNaN(P50), 'أدخل حمل الاختراقين');
+  const S25 = ref == 1 ? 13.44 : 6.9*1935/1000, S50 = ref == 1 ? 20.27 : 10.3*1935/1000, c25 = P25/S25*100, c50 = P50/S50*100, use50 = c50 > c25 && re == 1, cbr = use50 ? c50 : c25;
+  const lines = ['# المعادلة','CBR % = (الحمل / الحمل القياسي) × 100', `الأحمال القياسية: ${fx(S25,2)} kN و ${fx(S50,2)} kN`, `CBR(2.54) = ${fx(c25,2)} %`, `CBR(5.08) = ${fx(c50,2)} %`, `المعتمد = ${fx(cbr,2)} %`];
+  const ch = []; if(c50 > c25 && re != 1) ch.push([2, 'CBR(5.08) أعلى: أعد الفحص، وإذا تكرر اعتمد 5.08.']);
+  ch.push(cbr < 5 ? [2, 'أقل من 5%: ضعيفة جدًا.'] : cbr < 20 ? [1, 'أساس مقبول ✔'] : cbr < 30 ? [1, 'طبقة أساس حصوية ✔'] : cbr < 60 ? [1, 'subbase جيدة ✔'] : cbr <= 80 ? [1, 'base ✔'] : cbr <= 100 ? [1, 'قاعدة ممتازة ✔'] : [2, 'أعلى من 100%: غير معتادة.']);
+  ch.push([2, 'العينة عند OMC وبكثافة التصميم؛ اذكر حالة النقع.']);
+  return {res:[['CBR المعتمد', fx(cbr,1), '%', 1], ['CBR 2.54 mm', fx(c25,1), '%'], ['CBR 5.08 mm', fx(c50,1), '%']], lines, checks:ch,
+   plot:{log:0,x0:0,x1:6,y0:0,y1:tk(Math.max(P25,P50,S50)*1.1,5).slice(-1)[0],xt:[0,1,2,3,4,5,6],yt:tk(Math.max(P25,P50,S50)*1.1,5),xl:'الاختراق mm',yl:'الحمل kN',s:[{p:[[0,0],[2.54,P25],[5.08,P50]],c:'#14b8a6',l:1,m:1},{p:[[2.54,S25],[5.08,S50]],c:'#fbbf24',m:1}],lg:[['#14b8a6','المقاس'],['#fbbf24','القياسي']]}};
+ }};
+
+/* ===== LA ===== */
+EXPS.la = {ic:'⚙️', cat:'agg', t:'مقاومة البري (لوس أنجلوس)', en:'Los Angeles Abrasion Test', std:'ASTM C131',
+ obj:'قياس مقاومة الركام الخشن للتآكل والبري.',
+ eq:['جهاز لوس أنجلوس','كرات فولاذية','منخل 1.70 mm','ميزان','فرن'],
+ st:['جفّف العينة وفرزها حسب التدرج وزنها W1.','ضعها مع الكرات في الأسطوانة.','شغّل 500 دورة بسرعة 30–33 دورة/دقيقة.','انخل على 1.70 mm.','اغسل وجفّف وزن W2.','احسب نسبة الفقد.'],
+ fml:'الفقد % = ((W1 − W2) / W1) × 100',
+ g:[{id:'a', t:'بيانات الفحص', c:[{id:'g',l:'تدرج الركام',o:['A (12 كرة)','B (11 كرة)','C (8 كرات)','D (6 كرات)']},{id:'W1',l:'الوزن الأصلي W1',u:'g'},{id:'W2',l:'الوزن المتبقي W2',u:'g'}], r:[[1,5000,4000]]}],
+ f(d){
+  const {g,W1,W2} = d.a[0]; need(W1 > 0 && W2 >= 0, 'أدخل الوزنين'); need(W2 <= W1, 'W2 ≤ W1'); const loss = (W1-W2)/W1*100, gi = Math.round(g), sp = [12,11,8,6][gi], sm = ['5000 ± 25','4584 ± 25','3330 ± 20','2500 ± 15'][gi];
+  const lines = ['# المعادلة','الفقد % = ((W1 − W2) / W1) × 100', `= ${fx(loss,2)} %`, `التدرج ${'ABCD'[gi]}: ${sp} كرة، شحنة ${sm} g، 500 دورة`];
+  const ch = [loss < 30 ? [1, `الفقد ${fx(loss,1)}%: ممتاز ✔`] : loss <= 40 ? [1, `الفقد ${fx(loss,1)}%: مقبول ✔`] : loss <= 50 ? [2, `الفقد ${fx(loss,1)}%: مقبول بحدود.`] : [0, `الفقد ${fx(loss,1)}%: غير مناسب.`]];
+  if(Math.abs(W1 - 5000) > 10) ch.push([2, 'C131 تحدد 5000 ± 10 g للتدرجات A–D.']);
+  ch.push([2, `عدد الكرات ${sp} يخص التدرج ${'ABCD'[gi]}.`]);
+  return {res:[['نسبة الفقد', fx(loss,1), '%', 1], ['مقرّبة', Math.round(loss), '%'], ['عدد الكرات', sp, 'كرة']], lines, checks:ch};
+ }};
+
+/* ===== CHART ===== */
+const fmtAxis = v => {
+  if(Math.abs(v) >= 100) return v.toFixed(0);
+  if(Math.abs(v) >= 10) return Number.isInteger(v) ? String(v) : v.toFixed(1);
+  if(Math.abs(v) >= 1) return (Math.round(v*100)/100).toString();
+  return (Math.round(v*1000)/1000).toString();
+};
+function renderPlot(pl){
+  const W=620, H=340, pad={l:58,r:16,t:14,b:50};
+  const iw = W-pad.l-pad.r, ih = H-pad.t-pad.b;
+  const lg = pl.log ? Math.log10 : (v=>v);
+  const x0 = lg(pl.x0), x1 = lg(pl.x1);
+  const X = v => pad.l + (lg(v)-x0)/(x1-x0)*iw;
+  const Y = v => pad.t + ih - (v-pl.y0)/(pl.y1-pl.y0)*ih;
+  let g = '';
+  const xt = pl.xt || [];
+  const yt = pl.yt || (() => { const a=[]; for(let i=0;i<=5;i++) a.push(pl.y0+(pl.y1-pl.y0)*i/5); return a; })();
+  yt.forEach(v => { g += `<line class="gl" x1="${pad.l}" x2="${W-pad.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tx" x="${pad.l-6}" y="${Y(v)+3}" text-anchor="end">${fmtAxis(v)}</text>`; });
+  xt.forEach(v => { g += `<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${pad.t}" y2="${H-pad.b}"/><text class="tx" x="${X(v)}" y="${H-pad.b+14}" text-anchor="middle">${fmtAxis(v)}</text>`; });
+  g += `<line class="fr" x1="${pad.l}" x2="${W-pad.r}" y1="${H-pad.b}" y2="${H-pad.b}"/><line class="fr" x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${H-pad.b}"/>`;
+  g += `<text class="tx" x="${W/2}" y="${H-6}" text-anchor="middle">${esc(pl.xl||'')}</text>`;
+  g += `<text class="tx" x="12" y="${H/2}" text-anchor="middle" transform="rotate(-90 12 ${H/2})">${esc(pl.yl||'')}</text>`;
+  (pl.s||[]).forEach(sr => {
+    const pts = (sr.p||[]).filter(p => !isNaN(p[0]) && !isNaN(p[1]));
+    if(sr.l && pts.length > 1){
+      const d = pts.map((p,i) => (i===0?'M':'L')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+      g += `<path d="${d}" fill="none" stroke="${sr.c}" stroke-width="2" ${sr.d?'stroke-dasharray="5 4"':''}/>`;
+    }
+    if(sr.m) pts.forEach(p => { g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${sr.c}" stroke="#0b2329" stroke-width="1"/>`; });
+  });
+  let lgd = '';
+  if(pl.lg) lgd = `<div class="lg">${pl.lg.map(l => `<span><i style="background:${l[0]}"></i>${esc(l[1])}</span>`).join('')}</div>`;
+  return `<svg class="plot" viewBox="0 0 ${W} ${H}" style="max-height:340px">${g}</svg>${lgd}`;
+}
+
+/* ===== RENDER HELPERS ===== */
+function renderRes(items){
+  return `<div class="res">${items.map(it => {
+    const hl = it[3] ? 'm' : '';
+    const u = it[2] ? ` <span style="font-size:.65em;opacity:.7">${esc(it[2])}</span>` : '';
+    return `<div class="rc ${hl}"><small>${esc(it[0])}</small><b>${esc(it[1])}${u}</b></div>`;
+  }).join('')}</div>`;
+}
+function renderChecks(ch){
+  return (ch||[]).map(c => `<div class="chk k${c[0]}">${c[0]==1?'✔':c[0]==0?'✘':'⚠'} ${esc(c[1])}</div>`).join('');
+}
+function renderLines(lines){
+  return (lines||[]).map(l => l.startsWith('# ') ? `<div class="eh2">${esc(l.slice(2))}</div>` : `<div class="eq">${esc(l)}</div>`).join('');
+}
+function renderTable(t){
+  let h = `<div class="tw" style="margin-top:10px"><table class="t"><tr>${t.h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>`;
+  t.r.forEach(row => { h += `<tr>${row.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`; });
+  h += `</table></div>`;
+  return h;
+}
+function renderForm(exp){
+  let html = '';
+  exp.g.forEach(grp => {
+    const rows = grp.r || [];
+    html += `<div class="grp" data-gid="${grp.id}"><h5>${esc(grp.t)}</h5><div class="tw"><table class="t"><tr><th>#</th>`;
+    grp.c.forEach(c => { html += `<th>${esc(c.l)}${c.u ? ' <small>('+esc(c.u)+')</small>' : ''}</th>`; });
+    html += `</tr><tbody>`;
+    const nRows = Math.max(rows.length, 1);
+    for(let i = 0; i < nRows; i++){
+      const row = rows[i] || [];
+      html += `<tr><td>${grp.rl ? esc(grp.rl[i] || (i+1)) : (i+1)}</td>`;
+      grp.c.forEach((c, ci) => {
+        const val = row[ci] !== undefined ? row[ci] : '';
+        if(c.o){
+          html += `<td><select data-cid="${c.id}">`;
+          c.o.forEach((opt, oi) => { html += `<option value="${oi}" ${val == oi ? 'selected' : ''}>${esc(opt)}</option>`; });
+          html += `</select></td>`;
+        } else {
+          html += `<td><input type="number" step="any" data-cid="${c.id}" value="${esc(val)}"></td>`;
+        }
+      });
+      html += `</tr>`;
+    }
+    html += `</tbody></table></div></div>`;
+  });
+  return html;
+}
+function readForm(exp, root){
+  const d = {};
+  exp.g.forEach(grp => {
+    const rows = [];
+    const trs = root.querySelectorAll(`.grp[data-gid="${grp.id}"] tbody tr`);
+    trs.forEach(tr => {
+      const row = {};
+      grp.c.forEach(c => {
+        const el = tr.querySelector(`[data-cid="${c.id}"]`);
+        if(!el){ row[c.id] = NaN; return; }
+        if(c.o) row[c.id] = parseInt(el.value);
+        else row[c.id] = el.value === '' ? NaN : parseFloat(el.value);
+      });
+      rows.push(row);
+    });
+    d[grp.id] = rows;
+  });
+  return d;
+}
+function renderResult(r){
+  let h = renderRes(r.res);
+  h += renderChecks(r.checks);
+  if(r.lines && r.lines.length) h += `<div class="box"><h4>📐 خطوات الحل</h4>${renderLines(r.lines)}</div>`;
+  if(r.tbl) h += `<div class="box"><h4>📋 الجدول</h4>${renderTable(r.tbl)}</div>`;
+  if(r.plot) h += `<div class="box"><h4>📊 المنحنى</h4>${renderPlot(r.plot)}</div>`;
+  return h;
+}
+
+/* ===== HOME ===== */
+const CATS = {concrete:{t:'الخرسانة', en:'Concrete'}, soil:{t:'التربة', en:'Soil Mechanics'}, agg:{t:'الركام', en:'Aggregates'}};
+function renderHome(){
+  let h = `<div class="hero"><h2>🏗️ مختبر الهندسة المدنية</h2><p>حاسبة اختبارات تفاعلية للخرسانة والتربة والركام — احسب النتائج، راجع المعادلات، وتحقّق من المواصفات في ثوانٍ.</p></div>`;
+  h += `<div class="notice">💡 أدخل القيم المقاسة في الجداول ثم اضغط «احسب النتائج». كل تجربة تعرض المعادلة، خطوات الحل، التنبيهات، والمنحنى عند الحاجة.</div>`;
+  Object.keys(CATS).forEach(cat => {
+    const list = Object.keys(EXPS).filter(k => EXPS[k].cat === cat);
+    if(!list.length) return;
+    h += `<div class="gh g_${cat}">${esc(CATS[cat].t)} <span>${esc(CATS[cat].en)}</span></div>`;
+    h += `<div class="cards g_${cat}">` + list.map(id => {
+      const e = EXPS[id];
+      return `<button class="xc" data-exp="${id}"><span class="i"><span>${e.ic}</span></span><b>${esc(e.t)}</b><small>${esc(e.en)}</small></button>`;
+    }).join('') + `</div>`;
+  });
+  return h;
+}
+
+/* ===== EXP VIEW ===== */
+function renderExp(id){
+  const e = EXPS[id];
+  let h = `<div class="eh"><h2>${e.ic} ${esc(e.t)}</h2><div class="en">${esc(e.en)}</div><div class="std">${esc(e.std)}</div></div>`;
+  h += `<div class="box"><h4>🎯 الهدف</h4><p>${esc(e.obj)}</p></div>`;
+  h += `<div class="box"><h4>🧰 الأجهزة</h4><ul>${e.eq.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  h += `<div class="box"><h4>📋 خطوات العمل</h4><ol>${e.st.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`;
+  h += `<div class="box"><h4>🧮 الحاسبة</h4><div class="formula">${esc(e.fml)}</div><div id="expForm">${renderForm(e)}</div><div class="btns"><button class="b" id="btnCalc">احسب النتائج</button><button class="b g" id="btnReset">إعادة تعيين</button><button class="b g" id="btnBack">← رجوع</button></div></div>`;
+  h += `<div id="expOut"></div>`;
+  return h;
+}
+
+/* ===== NAV ===== */
+let curExp = null;
+function showHome(){
+  curExp = null;
+  document.getElementById('app').innerHTML = renderHome();
+  document.querySelectorAll('.xc').forEach(b => b.addEventListener('click', () => showExp(b.dataset.exp)));
+  document.getElementById('tHome').classList.add('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function showExp(id){
+  curExp = id;
+  const e = EXPS[id];
+  document.getElementById('app').innerHTML = renderExp(id);
+  document.getElementById('tHome').classList.remove('on');
+  document.getElementById('btnCalc').addEventListener('click', () => calculate(id));
+  document.getElementById('btnReset').addEventListener('click', () => { document.getElementById('expForm').innerHTML = renderForm(e); document.getElementById('expOut').innerHTML = ''; });
+  document.getElementById('btnBack').addEventListener('click', showHome);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function calculate(id){
+  const e = EXPS[id];
+  const root = document.getElementById('expForm');
+  const out = document.getElementById('expOut');
+  try{
+    const d = readForm(e, root);
+    const r = e.f(d);
+    out.innerHTML = renderResult(r);
+    out.scrollIntoView({behavior:'smooth', block:'start'});
+  } catch(err){
+    out.innerHTML = `<div class="err">⚠️ ${esc(err.message)}</div>`;
+  }
+}
+
+/* ===== INIT ===== */
+document.getElementById('tHome').addEventListener('click', showHome);
+document.getElementById('tTheme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  if(cur === 'dark') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'dark');
+});
+showHome();
+</script>
+</body>
+</html>
